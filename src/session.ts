@@ -63,10 +63,10 @@ export class Session {
     if (character !== target) {
       counts.misses++;
       this.misses++;
+      this.corrected.add(this.cursor);
       this.mistyped = true;
       return 'miss';
     }
-    if (this.mistyped) this.corrected.add(this.cursor);
     this.mistyped = false;
     this.cursor++;
     if (this.finished) this.pause(now);

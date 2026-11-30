@@ -80,11 +80,11 @@ function plotSpeed(): void {
   const previous = samples.at(-1);
   if (elapsed < 1000 || (previous && elapsed - previous.time < 1000 && !session.finished)) return;
   samples.push({ time: elapsed, speed: wordsPerMinute(session.cursor, elapsed) });
-  const visible = samples.slice(-30);
-  const max = Math.max(10, ...visible.map(sample => sample.speed));
-  const first = visible[0]!.time;
+  if (samples.length > 30) samples.shift();
+  const max = Math.max(10, ...samples.map(sample => sample.speed));
+  const first = samples[0]!.time;
   const span = Math.max(1000, elapsed - first);
-  const points = visible.map(s => ((s.time - first) * 250 / span).toFixed(1) + ',' + (38 - s.speed * 32 / max).toFixed(1));
+  const points = samples.map(s => ((s.time - first) * 250 / span).toFixed(1) + ',' + (38 - s.speed * 32 / max).toFixed(1));
   document.getElementById('speed-line')!.setAttribute('points', points.join(' '));
 }
 
