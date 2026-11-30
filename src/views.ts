@@ -20,12 +20,15 @@ export class PassageView {
   private readonly viewport = element('viewport');
   private cursor = 0;
   private completedWords: number[] = [];
+  private marks: HTMLElement[] = [];
 
   load(text: string): void {
     const words = text.split(' ');
     const fragment = document.createDocumentFragment();
     this.glyphs = [];
     this.completedWords = [0];
+    this.marks = words.map(() => document.createElement('i'));
+    element('word-strip').replaceChildren(...this.marks);
     this.cursor = 0;
     let complete = 0;
     for (const [i, word] of words.entries()) {
@@ -59,10 +62,16 @@ export class PassageView {
         (i === cursor && mistyped ? ' error' : '') +
         (i < cursor && corrected.has(i) ? ' corrected' : '');
     }
+    const previousWord = this.completedWords[this.cursor] ?? 0;
+    const word = this.completedWords[cursor] ?? 0;
+    for (let i = Math.min(previousWord, word); i <= Math.max(previousWord, word); i++) {
+      const mark = this.marks[i];
+      mark?.classList.toggle('read', i < word);
+      mark?.classList.toggle('here', i === word);
+    }
     this.cursor = cursor;
     element('word-progress').textContent =
       this.completedWords[cursor] + ' / ' + this.completedWords.at(-1) + ' words';
-    element('meter-fill').style.width = (100 * cursor) / this.glyphs.length + '%';
     this.reveal();
   }
 
@@ -118,7 +127,7 @@ export function renderHistory(results: Result[]): void {
   const root = element('history-content');
   if (!results.length) {
     root.innerHTML =
-      '<div class="card empty"><span class="finish-icon"><svg><use href="#i-chart"/></svg></span><h2>Your first session starts here.</h2><p>Finish a passage to see your speed, accuracy, and practice history.</p><a class="primary" href="#practice">Start practicing</a></div>';
+      '<div class="empty"><h2>No completed passages yet.</h2><p>Finish a passage to record your speed and accuracy.</p><a class="primary" href="#practice">Start practicing</a></div>';
     return;
   }
   const total = (f: (r: Result) => number) => results.reduce((sum, r) => sum + f(r), 0);
@@ -135,11 +144,11 @@ export function renderHistory(results: Result[]): void {
     ],
   ];
   root.innerHTML =
-    '<div class="summary-stats"></div><p class="focus-note"></p><section class="card history-panel"><h2>Recent practice</h2><table><thead><tr><th>Completed</th><th>Collection</th><th>Words</th><th>WPM</th><th>Accuracy</th><th>Active time</th></tr></thead><tbody></tbody></table></section>';
+    '<div class="summary-stats"></div><p class="focus-note"></p><section class="history-panel"><h2>Recent practice</h2><table><thead><tr><th>Completed</th><th>Collection</th><th>Words</th><th>WPM</th><th>Accuracy</th><th>Active time</th></tr></thead><tbody></tbody></table></section>';
   const stats = root.querySelector('.summary-stats')!;
   for (const [name, value] of summary) {
     const card = document.createElement('div');
-    card.className = 'card summary-stat';
+    card.className = 'summary-stat';
     const label = document.createElement('h2');
     label.textContent = String(name);
     const number = document.createElement('strong');

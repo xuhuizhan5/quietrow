@@ -50,7 +50,7 @@ function history(): Result[] {
 }
 
 function memoryNotice(): void {
-  element('local-status').lastChild!.textContent = 'Progress available for this visit';
+  element('save-notice').hidden = false;
 }
 
 function focusPassage(): void {
@@ -85,8 +85,11 @@ function renderStats(): void {
   element('accuracy').textContent = pct === null ? '—' : pct + '%';
   element('errors').textContent = String(session.misses);
   element('active-time').textContent = clock(activeMs);
-  if (session.finished) hint('done', 'Session complete');
-  else if (session.mistyped)
+  if (session.finished) {
+    stopTimer();
+    return;
+  }
+  if (session.mistyped)
     hint('miss', 'Try ' + formatKey(session.text.charAt(session.cursor)) + ' again');
   else if (session.resting(now)) hint('rest', 'Paused · type to resume');
   else if (session.attempts) hint('active', 'Practicing');
@@ -95,7 +98,7 @@ function renderStats(): void {
       'ready',
       matchMedia('(pointer: coarse)').matches ? 'Tap the passage to type' : 'Ready to type',
     );
-  if (session.resting(now) || session.finished) stopTimer();
+  if (session.resting(now)) stopTimer();
 }
 
 function plotSpeed(): void {
@@ -112,16 +115,18 @@ function plotSpeed(): void {
       (((s.time - first) * 250) / span).toFixed(1) + ',' + (38 - (s.speed * 32) / max).toFixed(1),
   );
   document.getElementById('speed-line')!.setAttribute('points', points.join(' '));
+  document.getElementById('speed-plot')!.toggleAttribute('hidden', samples.length < 2);
 }
 
 function renderTarget(): void {
   promptView.update(session.cursor, session.mistyped, session.corrected);
   const char = session.text.charAt(session.cursor);
   keyboard.guide(char);
-  const name = char ? fingerFor(char) : '';
+  if (!char) return;
+  const name = fingerFor(char);
   for (const tip of pads()) tip.classList.toggle('lit', tip.dataset.finger === name);
-  element('guide-key').textContent = char ? formatKey(char) : '✓';
-  element('finger-name').textContent = name || 'Passage complete';
+  element('guide-key').textContent = formatKey(char);
+  element('finger-name').textContent = name;
 }
 
 function complete(): void {
@@ -146,11 +151,8 @@ function complete(): void {
     ' WPM · ' +
     accuracy(result.attempts, result.misses) +
     '% accuracy';
-  element('finish-summary').textContent = score;
   element('announce').textContent = 'Passage complete. ' + score;
-  element('type-zone').hidden = true;
-  element('finished').hidden = false;
-  element('new-passage').querySelector('span')!.textContent = 'Retry passage';
+  showReview(true);
   element('next').focus({ preventScroll: true });
 }
 
@@ -175,6 +177,28 @@ function erase(): void {
     timer = window.setInterval(renderStats, 200);
 }
 
+// The review reuses the typed glyphs and score, including every corrected position.
+function showReview(finished: boolean): void {
+  element('practice-view').toggleAttribute('data-review', finished);
+  element('practice-title').textContent = finished ? 'Passage complete.' : 'Typing studio';
+  element('passage-title').textContent = finished ? 'Your passage' : 'Practice passage';
+  input.hidden = finished;
+  element('guidance').hidden = finished;
+  element('practice-status').hidden = finished;
+  element('next').hidden = !finished;
+  element('new-passage').querySelector('span')!.textContent = finished
+    ? 'Retry passage'
+    : 'New passage';
+  if (finished) {
+    const recovered = session.corrected.size;
+    element('word-progress').textContent =
+      recovered === 0
+        ? ''
+        : recovered + (recovered === 1 ? ' corrected character' : ' corrected characters');
+    element('viewport').scrollTop = 0;
+  }
+}
+
 function begin(text?: string): void {
   stopTimer();
   const focus = prefs.adaptive
@@ -188,9 +212,8 @@ function begin(text?: string): void {
   samples = [];
   document.getElementById('speed-line')!.setAttribute('points', '');
   input.value = '';
-  element('type-zone').hidden = false;
-  element('finished').hidden = true;
-  element('new-passage').querySelector('span')!.textContent = 'New passage';
+  document.getElementById('speed-plot')!.setAttribute('hidden', '');
+  showReview(false);
   element('announce').textContent = '';
   promptView.load(session.text);
   renderTarget();
@@ -230,17 +253,17 @@ for (const select of [collectionSelect, lengthSelect])
     focusPassage();
   });
 
+function applyGuides(): void {
+  element('keyboard-section').hidden = !prefs.keyboard;
+  element('finger-section').hidden = !prefs.fingers;
+}
+applyGuides();
 for (const key of ['adaptive', 'keyboard', 'fingers'] as const) {
   const toggle = element<HTMLInputElement>('pref-' + key);
   toggle.checked = prefs[key];
-  const apply = () => {
-    element('keyboard-section').hidden = !prefs.keyboard;
-    element('finger-section').hidden = !prefs.fingers;
-  };
-  apply();
   toggle.addEventListener('change', () => {
     prefs[key] = toggle.checked;
-    apply();
+    applyGuides();
     storePrefs();
   });
 }

@@ -36,7 +36,9 @@ test('a completed lesson persists, and retry restores that exact passage', async
   const text = (await page.locator('#accessible-passage').textContent())!;
   await page.keyboard.type(text);
   await expect(page.getByRole('heading', { name: 'Passage complete.' })).toBeVisible();
-  await expect(page.locator('#word-progress')).toHaveText('15 / 15 words');
+  await expect(page.locator('#passage')).toHaveText(text);
+  await expect(page.locator('#guidance')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Next passage' })).toBeFocused();
   await page.getByRole('button', { name: 'Retry passage' }).click();
   await expect(page.locator('#accessible-passage')).toHaveText(text);
   await expect(page.locator('#errors')).toHaveText('0');
@@ -74,4 +76,58 @@ test('a narrow touch viewport accepts native text input and remembers preference
   await page.reload();
   await expect(page.locator('#finger-section')).toBeHidden();
   await context.close();
+});
+
+test('desktop practice keeps the centered keyboard ratio and reviews the actual corrected passage', async ({
+  page,
+}, testInfo) => {
+  await page.clock.install();
+  await page.goto('/');
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 1920, height: 1080 },
+    { width: 2560, height: 1388 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const keys = (await page.locator('#keyboard').boundingBox())!;
+    const bench = (await page.locator('.workbench').boundingBox())!;
+    expect(Math.abs(keys.x + keys.width / 2 - viewport.width / 2)).toBeLessThan(1);
+    expect(keys.width / keys.height).toBeCloseTo(2.82, 2);
+    expect(keys.width).toBeLessThan(bench.width * 0.85);
+    expect(keys.y + keys.height).toBeLessThanOrEqual(viewport.height);
+  }
+
+  const passage = (await page.locator('#accessible-passage').textContent())!;
+  const wrong = passage[0] === 'z' ? 'q' : 'z';
+  await page.keyboard.type(wrong);
+  for (const [index, char] of Array.from(passage).entries()) {
+    await page.clock.runFor(120 + (index % 6) * 12);
+    await page.keyboard.type(char);
+    if (index === Math.floor(passage.length / 2)) {
+      await testInfo.attach('Wide desktop practice', {
+        body: await page.screenshot(),
+        contentType: 'image/png',
+      });
+    }
+  }
+  await expect(page.getByRole('heading', { name: 'Passage complete.' })).toBeVisible();
+  await expect(page.locator('#word-progress')).toHaveText('1 corrected character');
+  await expect(page.locator('.glyph.corrected')).toHaveText(passage[0]!);
+  await expect(page.locator('#keyboard')).toBeHidden();
+  await expect(page.locator('#finger-section')).toBeHidden();
+  await expect(page.locator('#speed-plot')).toBeVisible();
+  await expect(page.locator('footer')).toHaveCount(0);
+  await testInfo.attach('Wide desktop result', {
+    body: await page.screenshot(),
+    contentType: 'image/png',
+  });
+
+  await page.getByRole('link', { name: 'Progress', exact: true }).click();
+  await page.getByRole('link', { name: 'Practice', exact: true }).click();
+  await expect(page.locator('#next')).toBeVisible();
+  await page.getByRole('button', { name: 'Next passage' }).press('Enter');
+  await expect(page.getByRole('textbox')).toBeFocused();
+  await expect(page.locator('#word-progress')).toHaveText('0 / 25 words');
+  await expect(page.locator('#keyboard')).toBeVisible();
+  await expect(page.locator('.glyph.corrected')).toHaveCount(0);
 });

@@ -2,7 +2,7 @@
 
 A quiet typing studio for the home row. Practice with everyday words, see each keystroke on a guided keyboard, and pick up from the same letter after a pause. The app runs entirely in your browser. Fonts, word lists, and session history stay local.
 
-![A paused Quietrow passage with its target key, finger guide, and session statistics](docs/practice.png)
+![Quietrow on a desktop, with the passage above its centered keyboard and live score](docs/practice.png)
 
 ## Run locally
 
@@ -18,8 +18,8 @@ Open the local URL printed by Vite. Start typing on a desktop keyboard or tap th
 ## Practice
 
 - Choose **Everyday**, **Outdoors**, **Workshop**, or **Kitchen**, then select 15, 25, or 40 words. Each passage samples distinct words from the collection.
-- Follow the caret or the highlighted US QWERTY key. The finger guide shows the suggested finger. On a miss, the caret waits for the correct letter. A dotted underline marks a recovered error.
-- Backspace clears a current error or moves back one character. **New passage** starts fresh. After finishing, choose **Retry passage** to repeat the same words or **Next passage** for a new set.
+- Follow the caret or the highlighted US QWERTY key. The finger guide shows the suggested finger. On a miss, the caret waits for the correct letter. An underline marks a recovered error.
+- Backspace clears a current error or moves back one character. **New passage** starts fresh. After finishing, the keyboard makes room for the completed passage. Corrected characters are underlined. Choose **Retry passage** to repeat the same words or **Next passage** for a new set.
 - In **Preferences**, toggle the keyboard, finger guide, or adaptive selection. Adaptive practice gives more weight to words containing recurring missed letters from the last ten completed sessions.
 - Open **Progress** to review completed passages. Switching views preserves the current passage. Reloading starts a fresh passage.
 
