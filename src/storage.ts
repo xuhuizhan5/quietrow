@@ -25,7 +25,13 @@ const PREFIX = 'quietrow.v1.';
 const LESSON = PREFIX + 'lesson.';
 const preferencesKey = PREFIX + 'preferences';
 export const HISTORY_LIMIT = 100;
-const defaults: Preferences = { collection: 'everyday', length: 25, adaptive: true, keyboard: true, fingers: true };
+const defaults: Preferences = {
+  collection: 'everyday',
+  length: 25,
+  adaptive: true,
+  keyboard: true,
+  fingers: true,
+};
 
 function object(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -40,7 +46,7 @@ function collection(value: unknown): value is Collection {
 }
 
 function length(value: unknown): value is Length {
-  return lengths.some(n => n === value);
+  return lengths.some((n) => n === value);
 }
 
 export function loadPreferences(storage: Storage | null): Preferences {
@@ -55,7 +61,9 @@ export function loadPreferences(storage: Storage | null): Preferences {
         fingers: typeof raw.fingers === 'boolean' ? raw.fingers : defaults.fingers,
       };
     }
-  } catch { /* Invalid or unavailable storage can start with a fresh profile. */ }
+  } catch {
+    /* Invalid or unavailable storage can start with a fresh profile. */
+  }
   return { ...defaults };
 }
 
@@ -64,17 +72,37 @@ export function savePreferences(storage: Storage | null, prefs: Preferences): bo
     if (!storage) return false;
     storage.setItem(preferencesKey, JSON.stringify(prefs));
     return true;
-  } catch { return false; }
+  } catch {
+    return false;
+  }
 }
 
 function isResult(v: unknown): v is Result {
-  return object(v) && typeof v.id === 'string' && count(v.finishedAt) &&
-    v.finishedAt <= 8.64e15 && collection(v.collection) && length(v.words) &&
-    count(v.characters) && v.characters > 0 && count(v.attempts) && count(v.misses) &&
-    v.attempts - v.misses >= v.characters && typeof v.activeMs === 'number' &&
-    Number.isFinite(v.activeMs) && v.activeMs >= 0 && object(v.keys) &&
-    Object.entries(v.keys).every(([k, n]) => /^[a-z ]$/.test(k) && object(n) &&
-      count(n.attempts) && count(n.misses) && n.misses <= n.attempts);
+  return (
+    object(v) &&
+    typeof v.id === 'string' &&
+    count(v.finishedAt) &&
+    v.finishedAt <= 8.64e15 &&
+    collection(v.collection) &&
+    length(v.words) &&
+    count(v.characters) &&
+    v.characters > 0 &&
+    count(v.attempts) &&
+    count(v.misses) &&
+    v.attempts - v.misses >= v.characters &&
+    typeof v.activeMs === 'number' &&
+    Number.isFinite(v.activeMs) &&
+    v.activeMs >= 0 &&
+    object(v.keys) &&
+    Object.entries(v.keys).every(
+      ([k, n]) =>
+        /^[a-z ]$/.test(k) &&
+        object(n) &&
+        count(n.attempts) &&
+        count(n.misses) &&
+        n.misses <= n.attempts,
+    )
+  );
 }
 
 export function loadHistory(storage: Storage | null): Result[] {
@@ -87,9 +115,13 @@ export function loadHistory(storage: Storage | null): Result[] {
       try {
         const value: unknown = JSON.parse(storage.getItem(key) ?? 'null');
         if (isResult(value) && key === LESSON + value.id) results.push(value);
-      } catch { /* A damaged entry should not hide other completed sessions. */ }
+      } catch {
+        /* A damaged entry should not hide other completed sessions. */
+      }
     }
-  } catch { /* Storage access can be revoked during a session. */ }
+  } catch {
+    /* Storage access can be revoked during a session. */
+  }
   return results.sort((a, b) => b.finishedAt - a.finishedAt || b.id.localeCompare(a.id));
 }
 
@@ -98,7 +130,10 @@ export function saveResult(storage: Storage | null, result: Result): boolean {
   if (!storage) return false;
   try {
     storage.setItem(LESSON + result.id, JSON.stringify(result));
-    for (const old of loadHistory(storage).slice(HISTORY_LIMIT)) storage.removeItem(LESSON + old.id);
+    for (const old of loadHistory(storage).slice(HISTORY_LIMIT))
+      storage.removeItem(LESSON + old.id);
     return true;
-  } catch { return false; }
+  } catch {
+    return false;
+  }
 }

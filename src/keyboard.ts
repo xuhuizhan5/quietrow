@@ -1,17 +1,56 @@
 type Key = [code: string, label: string, width?: number];
-const letters = (row: string): Key[] => [...row].map(letter => ['Key' + letter, letter]);
+const letters = (row: string): Key[] => [...row].map((letter) => ['Key' + letter, letter]);
 const rows: Key[][] = [
-  [['Backquote', '`'], ...[...'1234567890'].map((n): Key => ['Digit' + n, n]), ['Minus', '−'], ['Equal', '='], ['Backspace', 'delete', 2]],
-  [['Tab', 'tab', 1.5], ...letters('QWERTYUIOP'), ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '∖', 1.5]],
-  [['CapsLock', 'caps', 1.75], ...letters('ASDFGHJKL'), ['Semicolon', ';'], ['Quote', '’'], ['Enter', 'return', 2.25]],
-  [['ShiftLeft', 'shift', 2.25], ...letters('ZXCVBNM'), ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'shift', 2.75]],
-  [['ControlLeft', 'ctrl', 1.25], ['MetaLeft', 'super', 1.25], ['AltLeft', 'alt', 1.25], ['Space', 'space', 6.25],
-   ['AltRight', 'alt', 1.25], ['MetaRight', 'super', 1.25], ['ContextMenu', 'menu', 1.25], ['ControlRight', 'ctrl', 1.25]],
+  [
+    ['Backquote', '`'],
+    ...[...'1234567890'].map((n): Key => ['Digit' + n, n]),
+    ['Minus', '−'],
+    ['Equal', '='],
+    ['Backspace', 'delete', 2],
+  ],
+  [
+    ['Tab', 'tab', 1.5],
+    ...letters('QWERTYUIOP'),
+    ['BracketLeft', '['],
+    ['BracketRight', ']'],
+    ['Backslash', '∖', 1.5],
+  ],
+  [
+    ['CapsLock', 'caps', 1.75],
+    ...letters('ASDFGHJKL'),
+    ['Semicolon', ';'],
+    ['Quote', '’'],
+    ['Enter', 'return', 2.25],
+  ],
+  [
+    ['ShiftLeft', 'shift', 2.25],
+    ...letters('ZXCVBNM'),
+    ['Comma', ','],
+    ['Period', '.'],
+    ['Slash', '/'],
+    ['ShiftRight', 'shift', 2.75],
+  ],
+  [
+    ['ControlLeft', 'ctrl', 1.25],
+    ['MetaLeft', 'super', 1.25],
+    ['AltLeft', 'alt', 1.25],
+    ['Space', 'space', 6.25],
+    ['AltRight', 'alt', 1.25],
+    ['MetaRight', 'super', 1.25],
+    ['ContextMenu', 'menu', 1.25],
+    ['ControlRight', 'ctrl', 1.25],
+  ],
 ];
 
 const fingers = [
-  ['qaz', 'Left pinky'], ['wsx', 'Left ring'], ['edc', 'Left middle'], ['rfvtgb', 'Left index'],
-  ['yhnujm', 'Right index'], ['ik', 'Right middle'], ['ol', 'Right ring'], ['p', 'Right pinky'],
+  ['qaz', 'Left pinky'],
+  ['wsx', 'Left ring'],
+  ['edc', 'Left middle'],
+  ['rfvtgb', 'Left index'],
+  ['yhnujm', 'Right index'],
+  ['ik', 'Right middle'],
+  ['ol', 'Right ring'],
+  ['p', 'Right pinky'],
 ] as const;
 
 export function fingerFor(character: string): string {
@@ -60,9 +99,12 @@ export class Keyboard {
     clearTimeout(this.pulses.get(key));
     key.classList.add('pressed');
     key.classList.toggle('wrong', error);
-    this.pulses.set(key, window.setTimeout(() => {
-      key.classList.remove('pressed', 'wrong');
-      this.pulses.delete(key);
-    }, 165));
+    this.pulses.set(
+      key,
+      window.setTimeout(() => {
+        key.classList.remove('pressed', 'wrong');
+        this.pulses.delete(key);
+      }, 165),
+    );
   }
 }

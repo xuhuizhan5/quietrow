@@ -2,6 +2,8 @@
 
 A quiet typing studio for the home row. Practice with everyday words, see each keystroke on a guided keyboard, and pick up from the same letter after a pause. The app runs entirely in your browser. Fonts, word lists, and session history stay local.
 
+![A paused Quietrow passage with its target key, finger guide, and session statistics](docs/practice.png)
+
 ## Run locally
 
 Use Node.js 22.18 or newer.
@@ -23,11 +25,11 @@ Open the local URL printed by Vite. Start typing on a desktop keyboard or tap th
 
 ## How scoring works
 
-| Metric | Definition |
-| --- | --- |
-| WPM | Correct characters currently behind the caret, including spaces, divided by five and by active minutes. Rewinding a character removes it from the numerator. |
-| Accuracy | Correct character attempts divided by all character attempts. Correcting a miss leaves the original attempt in the denominator. |
-| Errors | Printable attempts that differ from the current target. Navigation, modifiers, and Backspace do not count as attempts. |
+| Metric      | Definition                                                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WPM         | Correct characters currently behind the caret, including spaces, divided by five and by active minutes. Rewinding a character removes it from the numerator.                                            |
+| Accuracy    | Correct character attempts divided by all character attempts. Correcting a miss leaves the original attempt in the denominator.                                                                         |
+| Errors      | Printable attempts that differ from the current target. Navigation, modifiers, and Backspace do not count as attempts.                                                                                  |
 | Active time | Time from the first attempt through completion. Each idle gap contributes at most five seconds. Leaving the input or switching away freezes the clock immediately. The next typed character resumes it. |
 
 The speed trace samples cumulative WPM while you type. Progress retains the latest 100 completed passages and their per-letter counts in this browser's local storage. If storage is unavailable, completed results remain available for the current visit. Clearing site data removes the saved history.
@@ -35,6 +37,7 @@ The speed trace samples cumulative WPM while you type. Progress retains the late
 ## Development
 
 ```sh
+npm run format:check             # Check repository formatting
 npm test                         # Scoring, sampling, and persistence
 npm run build                    # Strict TypeScript checks and production output in dist/
 npx playwright install chromium  # One-time browser setup

@@ -70,9 +70,17 @@ test('every collection supports every length with unique, typeable words', () =>
 
 test('adaptive practice favors recurring misses and ignores separators', () => {
   const weak = focusLetters([
-    { a: { attempts: 4, misses: 2 }, b: { attempts: 1, misses: 1 }, ' ': { attempts: 12, misses: 12 } },
+    {
+      a: { attempts: 4, misses: 2 },
+      b: { attempts: 1, misses: 1 },
+      ' ': { attempts: 12, misses: 12 },
+    },
     { c: { attempts: 30, misses: 2 }, a: { attempts: 2, misses: 1 } },
   ]);
   assert.deepEqual(weak, ['a', 'c']);
-  assert.ok(passage('everyday', 15, ['z'], () => 0.5).split(' ').includes('zip'));
+  assert.ok(
+    passage('everyday', 15, ['z'], () => 0.5)
+      .split(' ')
+      .includes('zip'),
+  );
 });

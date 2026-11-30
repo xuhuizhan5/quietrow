@@ -38,8 +38,11 @@ export class Session {
   }
 
   resting(now: number): boolean {
-    return !this.finished && this.attempts > 0 &&
-      (this.lastStroke === null || now - this.lastStroke >= IDLE_MS);
+    return (
+      !this.finished &&
+      this.attempts > 0 &&
+      (this.lastStroke === null || now - this.lastStroke >= IDLE_MS)
+    );
   }
 
   pause(now: number): void {
@@ -57,7 +60,7 @@ export class Session {
     if (this.finished || character.length !== 1) return 'ignored';
     this.tick(now);
     const target = this.text.charAt(this.cursor);
-    const counts = this.keyCounts[target] ??= { attempts: 0, misses: 0 };
+    const counts = (this.keyCounts[target] ??= { attempts: 0, misses: 0 });
     this.attempts++;
     counts.attempts++;
     if (character !== target) {

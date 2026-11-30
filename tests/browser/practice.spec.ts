@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('a missed key lights up, then practice resumes after an idle pause', async ({ page }, testInfo) => {
+test('a missed key lights up, then practice resumes after an idle pause', async ({
+  page,
+}, testInfo) => {
   await page.clock.install();
   await page.goto('/');
   const input = page.getByRole('textbox', { name: 'Type the practice passage' });
@@ -21,7 +23,10 @@ test('a missed key lights up, then practice resumes after an idle pause', async 
   await page.getByRole('link', { name: 'Progress', exact: true }).click();
   await page.getByRole('link', { name: 'Practice', exact: true }).click();
   await expect(page.locator('.glyph.done')).toHaveCount(2);
-  await testInfo.attach('Desktop practice', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+  await testInfo.attach('Desktop practice', {
+    body: await page.screenshot({ fullPage: true }),
+    contentType: 'image/png',
+  });
 });
 
 test('a completed lesson persists, and retry restores that exact passage', async ({ page }) => {
@@ -41,14 +46,23 @@ test('a completed lesson persists, and retry restores that exact passage', async
   await expect(page.getByRole('cell', { name: '100%' })).toBeVisible();
 });
 
-test('a narrow touch viewport accepts native text input and remembers preferences', async ({ browser }, testInfo) => {
-  const context = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+test('a narrow touch viewport accepts native text input and remembers preferences', async ({
+  browser,
+}, testInfo) => {
+  const context = await browser.newContext({
+    viewport: { width: 375, height: 812 },
+    isMobile: true,
+    hasTouch: true,
+  });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173/');
   const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   expect(width[0]).toBe(width[1]);
   await page.evaluate(() => document.fonts.ready);
-  await testInfo.attach('Touch layout', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
+  await testInfo.attach('Touch layout', {
+    body: await page.screenshot({ fullPage: true }),
+    contentType: 'image/png',
+  });
   await page.getByRole('textbox').tap();
   const text = (await page.locator('#accessible-passage').textContent())!;
   await page.keyboard.insertText(text[0]!);

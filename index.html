@@ -1,85 +1,219 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f6f1">
-    <meta name="description" content="Practice typing with curated words, a responsive keyboard, and private, local progress.">
-    <link rel="icon" type="image/svg+xml" href="/quietrow.svg">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <meta
+      name="description"
+      content="Practice typing with curated words, a responsive keyboard, and private, local progress."
+    />
+    <link rel="icon" type="image/svg+xml" href="/quietrow.svg" />
     <title>Quietrow — Typing studio</title>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-      <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M6 10h1m3 0h1m3 0h1m3 0h.1M6 14h2m3 0h5"/></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M6 16v-4m6 4V5m6 11V9"/></symbol>
-      <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 8h5m5 0h8M3 16h10m5 0h3"/><circle cx="10.5" cy="8" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/></symbol>
-      <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 5v5h-5"/><path d="M19.4 9A8 8 0 1 0 20 14"/></symbol>
-      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+      <symbol id="i-keys" viewBox="0 0 24 24">
+        <rect x="2.5" y="5.5" width="19" height="13" rx="3" />
+        <path d="M6 10h1m3 0h1m3 0h1m3 0h.1M6 14h2m3 0h5" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16M6 16v-4m6 4V5m6 11V9" /></symbol>
+      <symbol id="i-tune" viewBox="0 0 24 24">
+        <path d="M3 8h5m5 0h8M3 16h10m5 0h3" />
+        <circle cx="10.5" cy="8" r="2.5" />
+        <circle cx="15.5" cy="16" r="2.5" />
+      </symbol>
+      <symbol id="i-reload" viewBox="0 0 24 24">
+        <path d="M20 5v5h-5" />
+        <path d="M19.4 9A8 8 0 1 0 20 14" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" /></symbol>
     </svg>
     <a class="skip" href="#workspace">Skip to practice</a>
-    <header class="masthead"><div class="mast-inner">
-      <a href="#practice" class="brand" aria-label="Quietrow practice"><img src="/quietrow.svg" width="35" height="35" alt=""><span>quietrow</span></a>
-      <nav aria-label="Workspace"><a id="nav-practice" href="#practice" aria-current="page"><svg><use href="#i-keys"/></svg>Practice</a><a id="nav-progress" href="#progress"><svg><use href="#i-chart"/></svg>Progress</a></nav>
-      <button class="settings-button" id="settings-open" aria-label="Preferences" aria-haspopup="dialog"><svg><use href="#i-tune"/></svg><span>Preferences</span></button>
-    </div></header>
+    <header class="masthead">
+      <div class="mast-inner">
+        <a href="#practice" class="brand" aria-label="Quietrow practice"
+          ><img src="/quietrow.svg" width="35" height="35" alt="" /><span>quietrow</span></a
+        >
+        <nav aria-label="Workspace">
+          <a id="nav-practice" href="#practice" aria-current="page"
+            ><svg><use href="#i-keys" /></svg>Practice</a
+          ><a id="nav-progress" href="#progress"
+            ><svg><use href="#i-chart" /></svg>Progress</a
+          >
+        </nav>
+        <button
+          class="settings-button"
+          id="settings-open"
+          aria-label="Preferences"
+          aria-haspopup="dialog"
+        >
+          <svg><use href="#i-tune" /></svg><span>Preferences</span>
+        </button>
+      </div>
+    </header>
     <main id="workspace" tabindex="-1">
       <section id="practice-view" aria-labelledby="practice-title">
-        <div class="page-heading"><h1 id="practice-title">Typing studio<span>.</span></h1>
+        <div class="page-heading">
+          <h1 id="practice-title">Typing studio<span>.</span></h1>
           <div class="select-group">
-            <label class="select-wrap"><svg><use href="#i-book"/></svg><span class="sr">Word collection</span><select id="collection"></select></label>
-            <label class="select-wrap"><span class="sr">Passage length</span><select id="length"></select></label>
+            <label class="select-wrap"
+              ><svg><use href="#i-book" /></svg><span class="sr">Word collection</span
+              ><select id="collection"></select
+            ></label>
+            <label class="select-wrap"
+              ><span class="sr">Passage length</span
+              ><select id="length"></select
+            ></label>
           </div>
         </div>
         <div class="studio">
           <div class="desk">
             <section class="card passage-card" aria-labelledby="passage-title">
-              <div class="card-heading"><h2 id="passage-title">Practice passage</h2><span id="word-progress" class="count"></span></div>
+              <div class="card-heading">
+                <h2 id="passage-title">Practice passage</h2>
+                <span id="word-progress" class="count"></span>
+              </div>
               <div id="type-zone" class="type-zone">
-                <div id="viewport" class="viewport" aria-hidden="true"><div id="passage"></div></div>
-                <textarea id="capture" aria-label="Type the practice passage" aria-describedby="accessible-passage typing-hint" rows="1" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="done"></textarea>
+                <div id="viewport" class="viewport" aria-hidden="true">
+                  <div id="passage"></div>
+                </div>
+                <textarea
+                  id="capture"
+                  aria-label="Type the practice passage"
+                  aria-describedby="accessible-passage typing-hint"
+                  rows="1"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  inputmode="text"
+                  enterkeyhint="done"
+                ></textarea>
                 <span id="accessible-passage" class="sr"></span>
               </div>
-              <div id="finished" hidden><span class="finish-icon"><svg><use href="#i-check"/></svg></span><h3>Passage complete.</h3><p id="finish-summary"></p><button id="next" class="primary">Next passage</button></div>
-              <div class="passage-foot"><span id="typing-hint" class="hint"></span><button id="new-passage" class="text-button"><svg><use href="#i-reload"/></svg><span>New passage</span></button></div>
+              <div id="finished" hidden>
+                <span class="finish-icon"
+                  ><svg><use href="#i-check" /></svg
+                ></span>
+                <h3>Passage complete.</h3>
+                <p id="finish-summary"></p>
+                <button id="next" class="primary">Next passage</button>
+              </div>
+              <div class="passage-foot">
+                <span id="typing-hint" class="hint"></span
+                ><button id="new-passage" class="text-button">
+                  <svg><use href="#i-reload" /></svg><span>New passage</span>
+                </button>
+              </div>
               <div class="meter"><div id="meter-fill"></div></div>
             </section>
             <section id="keyboard-section" aria-labelledby="keyboard-title">
-              <div class="section-heading"><h2 id="keyboard-title">Keyboard</h2><span class="layout-label">US QWERTY</span></div>
+              <div class="section-heading">
+                <h2 id="keyboard-title">Keyboard</h2>
+                <span class="layout-label">US QWERTY</span>
+              </div>
               <div id="keyboard" class="keyboard" aria-hidden="true"></div>
-              <div class="legend"><span><i class="target-chip"></i>Target</span><span><i class="pressed-chip"></i>Pressed</span><span><i class="miss-chip"></i>Missed</span></div>
+              <div class="legend">
+                <span><i class="target-chip"></i>Target</span
+                ><span><i class="pressed-chip"></i>Pressed</span
+                ><span><i class="miss-chip"></i>Missed</span>
+              </div>
             </section>
           </div>
           <aside class="rail">
             <section class="card stats" aria-labelledby="stats-title">
-              <div class="card-heading"><h2 id="stats-title">Session stats</h2><svg class="stats-icon"><use href="#i-chart"/></svg></div>
+              <div class="card-heading">
+                <h2 id="stats-title">Session stats</h2>
+                <svg class="stats-icon"><use href="#i-chart" /></svg>
+              </div>
               <div class="speed-line"><strong id="wpm">0</strong><span>WPM</span></div>
               <div class="speed-caption">Typing speed</div>
-              <svg id="speed-plot" viewBox="0 0 250 44" preserveAspectRatio="none" aria-hidden="true"><path class="gridline" d="M0 9H250 M0 38H250"/><polyline id="speed-line" points=""/></svg>
-              <div class="stat-pair"><div><span>Accuracy</span><strong id="accuracy">—</strong></div><div><span>Errors</span><strong id="errors">0</strong></div></div>
-              <div class="time-row"><span><svg><use href="#i-clock"/></svg>Active time</span><strong id="active-time">0:00</strong></div>
+              <svg
+                id="speed-plot"
+                viewBox="0 0 250 44"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path class="gridline" d="M0 9H250 M0 38H250" />
+                <polyline id="speed-line" points="" />
+              </svg>
+              <div class="stat-pair">
+                <div><span>Accuracy</span><strong id="accuracy">—</strong></div>
+                <div><span>Errors</span><strong id="errors">0</strong></div>
+              </div>
+              <div class="time-row">
+                <span
+                  ><svg><use href="#i-clock" /></svg>Active time</span
+                ><strong id="active-time">0:00</strong>
+              </div>
             </section>
             <section class="guide" id="finger-section" aria-labelledby="guide-title">
-              <div class="card-heading"><h2 id="guide-title">Finger guide</h2><kbd id="guide-key"></kbd></div>
-              <svg id="hands" viewBox="0 0 220 82" role="img" aria-label="Suggested typing finger"></svg>
+              <div class="card-heading">
+                <h2 id="guide-title">Finger guide</h2>
+                <kbd id="guide-key"></kbd>
+              </div>
+              <svg
+                id="hands"
+                viewBox="0 0 220 82"
+                role="img"
+                aria-label="Suggested typing finger"
+              ></svg>
               <div id="finger-name"></div>
             </section>
           </aside>
         </div>
       </section>
       <section id="progress-view" hidden aria-labelledby="progress-title">
-        <div class="page-heading"><h1 id="progress-title">Your progress<span>.</span></h1></div>
+        <div class="page-heading">
+          <h1 id="progress-title">Your progress<span>.</span></h1>
+        </div>
         <div id="history-content"></div>
       </section>
-      <footer><span><img src="/quietrow.svg" width="16" height="16" alt="">Quietrow</span><span id="local-status"><svg><use href="#i-lock"/></svg>Progress stays on this device</span></footer>
+      <footer>
+        <span><img src="/quietrow.svg" width="16" height="16" alt="" />Quietrow</span
+        ><span id="local-status"
+          ><svg><use href="#i-lock" /></svg>Progress stays on this device</span
+        >
+      </footer>
     </main>
-    <dialog id="settings" aria-labelledby="settings-title"><div class="dialog-head"><h2 id="settings-title">Preferences</h2><button id="settings-close" aria-label="Close preferences"><svg><use href="#i-close"/></svg></button></div>
-      <label class="pref"><span><strong>Adaptive words</strong><small>Favor letters you missed in recent sessions.</small></span><input id="pref-adaptive" type="checkbox" role="switch"></label>
-      <label class="pref"><span><strong>On-screen keyboard</strong><small>See the target key and each keystroke.</small></span><input id="pref-keyboard" type="checkbox" role="switch"></label>
-      <label class="pref"><span><strong>Finger guide</strong><small>Show which finger to use for the next key.</small></span><input id="pref-fingers" type="checkbox" role="switch"></label>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <div class="dialog-head">
+        <h2 id="settings-title">Preferences</h2>
+        <button id="settings-close" aria-label="Close preferences">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <label class="pref"
+        ><span
+          ><strong>Adaptive words</strong
+          ><small>Favor letters you missed in recent sessions.</small></span
+        ><input id="pref-adaptive" type="checkbox" role="switch"
+      /></label>
+      <label class="pref"
+        ><span
+          ><strong>On-screen keyboard</strong
+          ><small>See the target key and each keystroke.</small></span
+        ><input id="pref-keyboard" type="checkbox" role="switch"
+      /></label>
+      <label class="pref"
+        ><span
+          ><strong>Finger guide</strong
+          ><small>Show which finger to use for the next key.</small></span
+        ><input id="pref-fingers" type="checkbox" role="switch"
+      /></label>
       <p class="pref-note">Word preferences apply to the next passage.</p>
     </dialog>
     <div class="sr" role="status" id="announce"></div>
