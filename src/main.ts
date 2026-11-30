@@ -226,7 +226,9 @@ function route(): void {
   element('progress-view').hidden = inPractice;
   element(inPractice ? 'nav-progress' : 'nav-practice').removeAttribute('aria-current');
   element(inPractice ? 'nav-practice' : 'nav-progress').setAttribute('aria-current', 'page');
-  document.title = (inPractice ? 'Typing studio' : 'Your progress') + ' · Quietrow';
+  document.title = inPractice
+    ? 'Quietrow · Free touch typing practice'
+    : 'Practice history · Quietrow';
   if (inPractice) {
     if (matchMedia('(pointer: fine)').matches) focusPassage();
     promptView.reveal();

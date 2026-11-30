@@ -4,7 +4,7 @@ test('a missed key lights up, then practice resumes after an idle pause', async 
   page,
 }, testInfo) => {
   await page.clock.install();
-  await page.goto('/');
+  await page.goto('./');
   const input = page.getByRole('textbox', { name: 'Type the practice passage' });
   await expect(input).toBeFocused();
   const text = (await page.locator('#accessible-passage').textContent())!;
@@ -30,7 +30,7 @@ test('a missed key lights up, then practice resumes after an idle pause', async 
 });
 
 test('a completed lesson persists, and retry restores that exact passage', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByLabel('Passage length').selectOption('15');
   await page.getByLabel('Word collection').selectOption('outdoors');
   const text = (await page.locator('#accessible-passage').textContent())!;
@@ -50,14 +50,16 @@ test('a completed lesson persists, and retry restores that exact passage', async
 
 test('a narrow touch viewport accepts native text input and remembers preferences', async ({
   browser,
+  baseURL,
 }, testInfo) => {
   const context = await browser.newContext({
+    baseURL,
     viewport: { width: 375, height: 812 },
     isMobile: true,
     hasTouch: true,
   });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4173/');
+  await page.goto('./');
   const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   expect(width[0]).toBe(width[1]);
   await page.evaluate(() => document.fonts.ready);
@@ -82,7 +84,7 @@ test('desktop practice keeps the centered keyboard ratio and reviews the actual 
   page,
 }, testInfo) => {
   await page.clock.install();
-  await page.goto('/');
+  await page.goto('./');
   for (const viewport of [
     { width: 1280, height: 720 },
     { width: 1920, height: 1080 },
@@ -130,4 +132,24 @@ test('desktop practice keeps the centered keyboard ratio and reviews the actual 
   await expect(page.locator('#word-progress')).toHaveText('0 / 25 words');
   await expect(page.locator('#keyboard')).toBeVisible();
   await expect(page.locator('.glyph.corrected')).toHaveCount(0);
+});
+
+test('the demo and its launch link work from a project subdirectory', async ({ page }) => {
+  await page.goto('./demo/');
+  await expect(page.getByRole('heading', { name: /Quietrow in/ })).toBeVisible();
+  const source = await page.locator('video source').evaluate((el) => (el as HTMLSourceElement).src);
+  const media = await page.request.get(source, { headers: { Range: 'bytes=0-63' } });
+  expect(media.ok()).toBe(true);
+  expect(media.headers()['content-type']).toContain('video/mp4');
+  expect((await media.body()).subarray(4, 8).toString()).toBe('ftyp');
+  await page.getByRole('link', { name: 'Start typing' }).click();
+  await expect(page.getByRole('textbox')).toBeFocused();
+  for (const asset of await page
+    .locator('link[rel=icon], .brand img')
+    .evaluateAll((nodes) =>
+      nodes.map((el) => (el instanceof HTMLLinkElement ? el.href : (el as HTMLImageElement).src)),
+    )) {
+    expect(new URL(asset).pathname).toBe('/quietrow/quietrow.svg');
+    expect((await page.request.get(asset)).ok()).toBe(true);
+  }
 });

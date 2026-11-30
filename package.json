@@ -1,9 +1,9 @@
 {
   "name": "quietrow",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A local-first typing studio for steady, focused practice.",
+  "description": "An open-source touch typing trainer with adaptive word practice, a guided QWERTY keyboard, and local WPM and accuracy history.",
   "engines": {
     "node": ">=22.18.0"
   },
@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "postbuild": "node --input-type=module -e \"import { copyFileSync } from 'node:fs'; copyFileSync('LICENSE', 'dist/LICENSE')\""
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "5.3.1",
@@ -25,5 +26,11 @@
     "prettier": "3.10.1",
     "typescript": "6.0.3",
     "vite": "8.3.4"
+  },
+  "license": "MIT",
+  "homepage": "https://xuhuizhan5.github.io/quietrow/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xuhuizhan5/quietrow.git"
   }
 }
