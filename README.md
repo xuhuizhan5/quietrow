@@ -19,7 +19,7 @@ Open the local URL printed by Vite. Start typing on a desktop keyboard or tap th
 
 - Choose **Everyday**, **Outdoors**, **Workshop**, or **Kitchen**, then select 15, 25, or 40 words. Each passage samples distinct words from the collection.
 - Follow the caret or the highlighted US QWERTY key. The finger guide shows the suggested finger. On a miss, the caret waits for the correct letter. An underline marks a recovered error.
-- Backspace clears a current error or moves back one character. **New passage** starts fresh. After finishing, the keyboard makes room for the completed passage. Corrected characters are underlined. Choose **Retry passage** to repeat the same words or **Next passage** for a new set.
+- Backspace clears a current error or moves back one character. **New passage** starts fresh. After finishing, the keyboard makes room for the completed passage. Corrected characters are underlined. Choose **Retry passage** to repeat the same words or **Next passage** for a new set. [Completed passage preview](docs/review.png)
 - In **Preferences**, toggle the keyboard, finger guide, or adaptive selection. Adaptive practice gives more weight to words containing recurring missed letters from the last ten completed sessions.
 - Open **Progress** to review completed passages. Switching views preserves the current passage. Reloading starts a fresh passage.
 
